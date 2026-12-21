@@ -42,7 +42,7 @@ Join [The Dumpster Fire community on Discord](https://discord.gg/ac6gjDvR8R) for
 
 Keep the updated public DhogNav host installed and enabled. In `/apm`, include `DhogNav` in the plugin list and confirm publisher trust. Copy the direct private ZIP link and click APM's global **Check clipboard for updates** button. The package contains `DhogNav.Access.dll` and `DhogNav.json`; APM places both in the host's `tasks` directory.
 
-The public host provides the access directory, validation and refresh IPC endpoints required by APM. Private versions advance independently of the public host version.
+The public host provides the access directory, validation and refresh IPC endpoints required by APM. The host requires a private access version at least as new as its own and opens the introduction with update instructions when an older build is installed.
 
 The introduction groups access information, community links and APM installation steps into three cards. Color, Language and **C** select the whole-window theme, language and compact spacing. The interface supports English, German, French, Spanish, Italian, Russian, Japanese, Korean, Simplified Chinese, Vietnamese, Brazilian Portuguese, Indonesian, Polish, Turkish and Hindi. Preferences share the existing version-1 configuration and preserve private settings. **Check installed access** keeps the existing access refresh action. Hindi captions and editor text use scoped Windows text shaping while retaining the existing native font roles and symbols. Current Debug/x64 source builds and offline Hindi window, control and save-path checks pass. Managed-font readiness, GPU rendering and game acceptance remain pending.
 

@@ -54,7 +54,7 @@ internal sealed class IntroductionWindow : Window
             Icon = FontAwesomeIcon.Search, Priority = -10, IconOffset = new(2, 1),
             Click = button => { if (button == ImGuiMouseButton.Left) refresh(); },
             ShowTooltip = () => AethertekUI.MaterialText.SetTooltip(ui.T("Check installed access")
-                + (loader.Failed ? "\n" + ui.T("Access could not initialize. Check /xllog for [Access] details.") : "")),
+                + (loader.Failed && loader.OutdatedVersion == null ? "\n" + ui.T("Access could not initialize. Check /xllog for [Access] details.") : "")),
         });
         appearanceTitleBar = ui.RegisterTitleBar(this);
     }
@@ -105,6 +105,12 @@ internal sealed class IntroductionWindow : Window
         ImGui.Dummy(iconSize); ImGui.SameLine();
         ImGui.BeginGroup(); PublicIntroduction.Header(ui, BuildInfo.Version); ImGui.EndGroup();
         }
+        if (loader.OutdatedVersion is { } installed)
+        {
+            AethertekUI.MaterialText.TextColored(UiStyle.Warning, ui.T("Private access update required"));
+            AethertekUI.MaterialText.TextWrapped($"DhogNav {BuildInfo.Version} requires private access {BuildInfo.Version} or newer. You have {installed} installed.");
+            AethertekUI.MaterialText.TextWrapped(ui.T("Get the update from the DhogNav Discord channel and install it with Aethertek Plugin Manager (APM). Then click Check installed access."));
+        }
         PublicIntroduction.Card("DhogNav-PublicAbout", root, ui, AethertekUI.MaterialIcon.Globe, "PUBLIC ACCESS HOST", () =>
         {
             PublicIntroduction.Brand(ui);
@@ -124,7 +130,7 @@ internal sealed class IntroductionWindow : Window
         {
             AethertekUI.MaterialText.TextWrapped(ui.T("Copy your direct access ZIP link. Include and enable DhogNav in APM, trust the publisher, then choose Check clipboard for updates. Select a row only for duplicate eligible copies."));
             AethertekUI.MaterialText.TextWrapped(ui.T("Keep DhogNav and APM enabled until the update finishes. The public plugin stays installed; restart DhogNav and open /dnav."));
-            if (loader.Failed) AethertekUI.MaterialText.TextColored(UiStyle.Warning, ui.T("Access could not initialize. Check /xllog for [Access] details."));
+            if (loader.Failed && loader.OutdatedVersion == null) AethertekUI.MaterialText.TextColored(UiStyle.Warning, ui.T("Access could not initialize. Check /xllog for [Access] details."));
             if (UiStyle.NativeButton("Check installed access", ui.T("Check installed access"), Vector2.Zero)) refresh();
         });
         if (openAppearanceSection) { ImGui.SetNextItemOpen(true); openAppearanceSection = false; }
