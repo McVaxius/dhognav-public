@@ -1,3 +1,4 @@
+using AethertekUI;
 using System;
 using System.IO;
 using System.Linq;
@@ -40,7 +41,6 @@ internal sealed class IntroductionWindow : Window
         this.ui = ui;
         Size = new Vector2(620, 700);
         SizeCondition = ImGuiCond.FirstUseEver;
-        Flags |= ImGuiWindowFlags.HorizontalScrollbar;
         SizeConstraints = new WindowSizeConstraints { MinimumSize = new Vector2(360, 380), MaximumSize = new Vector2(float.MaxValue) };
         icon = textures.GetFromFile(Path.Combine(pluginInterface.AssemblyLocation.DirectoryName!, "icon.png"));
         TitleBarButtons.Add(new()
@@ -96,14 +96,25 @@ internal sealed class IntroductionWindow : Window
             UiStyle.Header("DhogNav");
         }
         var root = ImGui.GetID("");
-        if (!AethertekUI.MaterialTheme.Current.IsLcars)
+        var accessInHeader = false;
+        if (!MaterialTheme.Current.IsLcars)
         {
-        var iconMin = ImGui.GetCursorScreenPos();
-        var iconSize = new Vector2(ui.Compact ? 36 : 48) * ImGuiHelpers.GlobalScale;
-        if (icon.TryGetWrap(out var texture, out _))
-            AethertekUI.MaterialCanvas.DrawImage(ImGui.GetWindowDrawList(), texture.Handle, new(texture.Width, texture.Height), iconMin, iconMin + iconSize);
-        ImGui.Dummy(iconSize); ImGui.SameLine();
-        ImGui.BeginGroup(); PublicIntroduction.Header(ui, BuildInfo.Version); ImGui.EndGroup();
+            var iconMin = ImGui.GetCursorScreenPos();
+            var right = iconMin.X + ImGui.GetContentRegionAvail().X;
+            var iconSize = new Vector2(ui.Compact ? 36 : 48) * ImGuiHelpers.GlobalScale;
+            if (icon.TryGetWrap(out var texture, out _))
+                MaterialCanvas.DrawImage(ImGui.GetWindowDrawList(), texture.Handle, new(texture.Width, texture.Height), iconMin, iconMin + iconSize);
+            ImGui.Dummy(iconSize);
+            ImGui.SameLine();
+            PublicIntroduction.Header(ui, BuildInfo.Version);
+            var width = UiStyle.ButtonWidth(ui.T("Check installed access"), MaterialIcon.Refresh);
+            var space = right - ImGui.GetItemRectMax().X - width;
+            accessInHeader = !ui.Compact && space >= ImGui.GetStyle().ItemSpacing.X;
+            if (accessInHeader)
+            {
+                ImGui.SameLine(0, space);
+                DrawAccessButton();
+            }
         }
         if (loader.OutdatedVersion is { } installed)
         {
@@ -111,29 +122,74 @@ internal sealed class IntroductionWindow : Window
             AethertekUI.MaterialText.TextWrapped($"DhogNav {BuildInfo.Version} requires private access {BuildInfo.Version} or newer. You have {installed} installed.");
             AethertekUI.MaterialText.TextWrapped(ui.T("Get the update from the DhogNav Discord channel and install it with Aethertek Plugin Manager (APM). Then click Check installed access."));
         }
-        PublicIntroduction.Card("DhogNav-PublicAbout", root, ui, AethertekUI.MaterialIcon.Globe, "PUBLIC ACCESS HOST", () =>
+        else
         {
-            PublicIntroduction.Brand(ui);
-            ui.Heading("Saved locations and navigation"); ImGui.Separator();
-            AethertekUI.MaterialText.TextWrapped(ui.T("This public plugin provides the introduction and privately granted module access."));
+            MaterialStatus.Badge(ui.T("PUBLIC ACCESS HOST"));
+            if (loader.Failed)
+                MaterialText.TextWrapped(ui.T("Access could not initialize. Check /xllog for [Access] details."));
+        }
+        if (!accessInHeader)
+            DrawAccessButton();
+
+        var wide = !ui.Compact && ImGui.GetContentRegionAvail().X >= 540 * ImGuiHelpers.GlobalScale;
+        if (wide && ImGui.BeginTable("##DhogNavIntroductionColumns", 2,
+                ImGuiTableFlags.NoSavedSettings | ImGuiTableFlags.SizingStretchProp))
+        {
+            try
+            {
+                ImGui.TableSetupColumn("##Installation", ImGuiTableColumnFlags.WidthStretch, 1.2f);
+                ImGui.TableSetupColumn("##Community", ImGuiTableColumnFlags.WidthStretch, 1);
+                ImGui.TableNextColumn();
+                DrawInstallation(root);
+                ImGui.TableNextColumn();
+                DrawCommunity(root);
+            }
+            finally { ImGui.EndTable(); }
+        }
+        else
+        {
+            DrawInstallation(root);
+            DrawCommunity(root);
+        }
+
+        if (!ui.Compact)
+            MaterialText.TextWrapped(ui.T("This public plugin provides the introduction and privately granted module access."));
+        if (openAppearanceSection) { ImGui.SetNextItemOpen(true); openAppearanceSection = false; }
+        if (MaterialText.CollapsingHeader(ui.T("Window appearance") + "###WindowAppearanceSection"))
+            ui.WindowAppearance();
+    }
+
+    private void DrawAccessButton()
+    {
+        if (UiStyle.NativeButton("Check installed access", ui.T("Check installed access"), Vector2.Zero,
+                primary: true, icon: MaterialIcon.Refresh))
+            refresh();
+    }
+
+    private void DrawInstallation(uint root)
+    {
+        PublicIntroduction.Card("DhogNav-PublicAccess", root, ui, MaterialIcon.Download, "INSTALLATION (APM)", () =>
+        {
+            var steps = ui.T("InstallAccessSteps").Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            for (var i = 0; i < Math.Min(3, steps.Length); i++)
+                MaterialText.TextWrapped($"{i + 1}. {steps[i]}");
+            if (steps.Length > 3)
+                MaterialText.TextWrapped(steps[3]);
+            MaterialText.TextWrapped(ui.T("Keep DhogNav and APM enabled until the update finishes. The public plugin stays installed; restart DhogNav and open /dnav."));
         });
-        PublicIntroduction.Card("DhogNav-PublicCommunity", root, ui, AethertekUI.MaterialIcon.Group, "JOIN THE COMMUNITY", () =>
+    }
+
+    private void DrawCommunity(uint root)
+    {
+        PublicIntroduction.Card("DhogNav-PublicCommunity", root, ui, MaterialIcon.Group, "JOIN THE COMMUNITY", () =>
         {
-            AethertekUI.MaterialText.TextWrapped(ui.T("Visit The Dumpster Fire community for updates, discussion and access from McVaxius. Support does not automatically grant access."));
+            MaterialText.TextWrapped(ui.T("Visit The Dumpster Fire community for updates, discussion and access from McVaxius. Support does not automatically grant access."));
             var actions = PublicIntroduction.CommunityActions(ui, "Open Discord");
             if (actions.Discord) Util.OpenLink(DiscordUrl);
             if (actions.Support) Util.OpenLink(SupportUrl);
             supportLog.Draw(supportPluginInterface, key => ui.T(key),
-                path => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo { FileName = path, UseShellExecute = true }), ex => Plugin.Log?.Error(ex, "Dalamud log export failed."), supportCommands);
+                path => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo { FileName = path, UseShellExecute = true }),
+                ex => Plugin.Log?.Error(ex, "Dalamud log export failed."), supportCommands);
         });
-        PublicIntroduction.Card("DhogNav-PublicAccess", root, ui, AethertekUI.MaterialIcon.Download, ui.Compact ? "INSTALLATION (APM)" : "ACCESS", () =>
-        {
-            AethertekUI.MaterialText.TextWrapped(ui.T("Copy your direct access ZIP link. Include and enable DhogNav in APM, trust the publisher, then choose Check clipboard for updates. Select a row only for duplicate eligible copies."));
-            AethertekUI.MaterialText.TextWrapped(ui.T("Keep DhogNav and APM enabled until the update finishes. The public plugin stays installed; restart DhogNav and open /dnav."));
-            if (loader.Failed && loader.OutdatedVersion == null) AethertekUI.MaterialText.TextColored(UiStyle.Warning, ui.T("Access could not initialize. Check /xllog for [Access] details."));
-            if (UiStyle.NativeButton("Check installed access", ui.T("Check installed access"), Vector2.Zero)) refresh();
-        });
-        if (openAppearanceSection) { ImGui.SetNextItemOpen(true); openAppearanceSection = false; }
-        if (AethertekUI.MaterialText.CollapsingHeader(ui.T("Window appearance") + "###WindowAppearanceSection")) ui.WindowAppearance();
     }
 }

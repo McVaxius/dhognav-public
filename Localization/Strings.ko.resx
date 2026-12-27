@@ -19,7 +19,10 @@
   <data name="Open Discord" xml:space="preserve"><value>Discord 열기</value></data>
   <data name="Support on Ko-fi" xml:space="preserve"><value>Ko-fi에서 후원</value></data>
   <data name="INSTALLATION (APM)" xml:space="preserve"><value>설치 (APM)</value></data>
-  <data name="Copy your direct access ZIP link. Include and enable DhogNav in APM, trust the publisher, then choose Check clipboard for updates. Select a row only for duplicate eligible copies." xml:space="preserve"><value>접근용 ZIP 직접 링크를 복사하세요. APM에서 DhogNav를 포함하고 활성화한 뒤 게시자를 신뢰하고 클립보드 업데이트 확인을 선택하세요. 대상 사본이 중복된 경우에만 행을 선택하세요.</value></data>
+  <data name="InstallAccessSteps" xml:space="preserve"><value>접근용 ZIP의 직접 링크를 복사하세요.
+APM에 DhogNav를 포함하고 활성화한 뒤 게시자를 신뢰하세요.
+APM에서 클립보드 업데이트 확인을 선택하세요.
+조건에 맞는 사본이 여러 개일 때만 행을 선택하세요.</value></data>
   <data name="Keep DhogNav and APM enabled until the update finishes. The public plugin stays installed; restart DhogNav and open /dnav." xml:space="preserve"><value>업데이트가 끝날 때까지 DhogNav와 APM을 활성화해 두세요. 공개 플러그인은 설치된 상태로 유지됩니다. DhogNav를 다시 시작하고 /dnav를 여세요.</value></data>
   <data name="Access could not initialize. Check /xllog for [Access] details." xml:space="preserve"><value>접근을 초기화하지 못했습니다. /xllog의 [Access] 세부 정보를 확인하세요.</value></data>
   <data name="Check installed access" xml:space="preserve"><value>설치된 접근 확인</value></data>

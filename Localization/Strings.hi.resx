@@ -57,9 +57,10 @@
   <data name="INSTALLATION (APM)" xml:space="preserve">
     <value>इंस्टॉलेशन (APM)</value>
   </data>
-  <data name="Copy your direct access ZIP link. Include and enable DhogNav in APM, trust the publisher, then choose Check clipboard for updates. Select a row only for duplicate eligible copies." xml:space="preserve">
-    <value>अपना सीधा पहुँच ZIP लिंक कॉपी करें। APM में DhogNav शामिल और चालू करें, प्रकाशक पर भरोसा करें, फिर Check clipboard for updates चुनें। एक से अधिक पात्र कॉपी होने पर ही पंक्ति चुनें।</value>
-  </data>
+  <data name="InstallAccessSteps" xml:space="preserve"><value>अपने ऐक्सेस ZIP का सीधा लिंक कॉपी करें।
+APM में DhogNav जोड़कर चालू करें और प्रकाशक पर भरोसा करें।
+APM में Check clipboard for updates चुनें।
+केवल एक से अधिक योग्य प्रतियाँ होने पर कोई पंक्ति चुनें।</value></data>
   <data name="Keep DhogNav and APM enabled until the update finishes. The public plugin stays installed; restart DhogNav and open /dnav." xml:space="preserve">
     <value>अपडेट पूरा होने तक DhogNav और APM चालू रखें। सार्वजनिक प्लगइन इंस्टॉल रहता है; DhogNav फिर शुरू करें और /dnav खोलें।</value>
   </data>

@@ -19,7 +19,10 @@
   <data name="Open Discord" xml:space="preserve"><value>Discord öffnen</value></data>
   <data name="Support on Ko-fi" xml:space="preserve"><value>Auf Ko-fi unterstützen</value></data>
   <data name="INSTALLATION (APM)" xml:space="preserve"><value>INSTALLATION (APM)</value></data>
-  <data name="Copy your direct access ZIP link. Include and enable DhogNav in APM, trust the publisher, then choose Check clipboard for updates. Select a row only for duplicate eligible copies." xml:space="preserve"><value>Kopiere deinen direkten Zugangs-ZIP-Link. Beziehe DhogNav in APM ein und aktiviere es, vertraue dem Herausgeber und wähle dann „Zwischenablage auf Updates prüfen“. Wähle eine Zeile nur bei mehreren berechtigten Kopien.</value></data>
+  <data name="InstallAccessSteps" xml:space="preserve"><value>Kopiere den direkten Link zur Zugangs-ZIP.
+Nimm DhogNav in APM auf, aktiviere es und vertraue dem Herausgeber.
+Wähle in APM die Option zum Prüfen der Zwischenablage auf Updates.
+Wähle nur dann eine Zeile aus, wenn mehrere geeignete Kopien vorhanden sind.</value></data>
   <data name="Keep DhogNav and APM enabled until the update finishes. The public plugin stays installed; restart DhogNav and open /dnav." xml:space="preserve"><value>Lass DhogNav und APM bis zum Abschluss des Updates aktiviert. Das öffentliche Plugin bleibt installiert; starte DhogNav neu und öffne /dnav.</value></data>
   <data name="Access could not initialize. Check /xllog for [Access] details." xml:space="preserve"><value>Zugang konnte nicht initialisiert werden. Prüfe /xllog auf [Access]-Details.</value></data>
   <data name="Check installed access" xml:space="preserve"><value>Installierten Zugang prüfen</value></data>

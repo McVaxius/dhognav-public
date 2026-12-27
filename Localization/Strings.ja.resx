@@ -19,7 +19,10 @@
   <data name="Open Discord" xml:space="preserve"><value>Discordを開く</value></data>
   <data name="Support on Ko-fi" xml:space="preserve"><value>Ko-fiで支援</value></data>
   <data name="INSTALLATION (APM)" xml:space="preserve"><value>インストール（APM）</value></data>
-  <data name="Copy your direct access ZIP link. Include and enable DhogNav in APM, trust the publisher, then choose Check clipboard for updates. Select a row only for duplicate eligible copies." xml:space="preserve"><value>アクセス用ZIPの直接リンクをコピーしてください。APMでDhogNavを対象に含めて有効化し、発行者を信頼してから「クリップボードの更新を確認」を選択してください。対象となるコピーが重複している場合のみ行を選択してください。</value></data>
+  <data name="InstallAccessSteps" xml:space="preserve"><value>アクセス用 ZIP の直接リンクをコピーします。
+APM で DhogNav を対象に含めて有効にし、発行元を信頼します。
+APM でクリップボードから更新を確認します。
+対象のコピーが複数ある場合にだけ行を選択します。</value></data>
   <data name="Keep DhogNav and APM enabled until the update finishes. The public plugin stays installed; restart DhogNav and open /dnav." xml:space="preserve"><value>更新が完了するまでDhogNavとAPMを有効にしてください。公開プラグインはインストールされたままです。DhogNavを再起動して/dnavを開いてください。</value></data>
   <data name="Access could not initialize. Check /xllog for [Access] details." xml:space="preserve"><value>アクセスを初期化できませんでした。/xllogの[Access]の詳細を確認してください。</value></data>
   <data name="Check installed access" xml:space="preserve"><value>インストール済みアクセスを確認</value></data>

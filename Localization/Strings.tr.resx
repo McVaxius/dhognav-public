@@ -19,7 +19,10 @@
   <data name="Open Discord" xml:space="preserve"><value>Discord&apos;u aç</value></data>
   <data name="Support on Ko-fi" xml:space="preserve"><value>Ko-fi&apos;de destek ol</value></data>
   <data name="INSTALLATION (APM)" xml:space="preserve"><value>KURULUM (APM)</value></data>
-  <data name="Copy your direct access ZIP link. Include and enable DhogNav in APM, trust the publisher, then choose Check clipboard for updates. Select a row only for duplicate eligible copies." xml:space="preserve"><value>Doğrudan erişim ZIP bağlantınızı kopyalayın. DhogNav&apos;ı APM&apos;ye dahil edip açın, yayıncıya güvenin ve Panodaki güncellemeleri denetle&apos;yi seçin. Yalnızca uygun kopyalar yineleniyorsa bir satır seçin.</value></data>
+  <data name="InstallAccessSteps" xml:space="preserve"><value>Erişim ZIP dosyasının doğrudan bağlantısını kopyalayın.
+DhogNav’i APM’ye dahil edip etkinleştirin ve yayıncıya güvenin.
+APM’de panodan güncellemeleri denetlemeyi seçin.
+Yalnızca birden fazla uygun kopya varsa bir satır seçin.</value></data>
   <data name="Keep DhogNav and APM enabled until the update finishes. The public plugin stays installed; restart DhogNav and open /dnav." xml:space="preserve"><value>Güncelleme bitene dek DhogNav ve APM&apos;yi açık tutun. Genel eklenti kurulu kalır; DhogNav&apos;ı yeniden başlatıp /dnav açın.</value></data>
   <data name="Access could not initialize. Check /xllog for [Access] details." xml:space="preserve"><value>Erişim başlatılamadı. [Access] ayrıntıları için /xllog&apos;u denetleyin.</value></data>
   <data name="Check installed access" xml:space="preserve"><value>Kurulu erişimi denetle</value></data>
