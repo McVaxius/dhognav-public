@@ -2,5 +2,5 @@ namespace DhogNav.PublicShell;
 
 internal static class BuildInfo
 {
-    public const string Version = "3.1.0.2";
+    public const string Version = "3.1.0.3";
 }
